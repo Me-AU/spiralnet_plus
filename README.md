@@ -2,8 +2,29 @@
 
 ## This fork
 
-This fork contains my changes to the reconstruction workflow, data loading, and supporting utilities. The [reconstruction directory](reconstruction) is the starting point for the fork's experiment code. The [original SpiralNet++ project](https://github.com/sw-gong/spiralnet_plus) provides the method, figures, benchmark results and citation below. The upstream instructions are retained for reference.
+I adapted [SpiralNet++](https://github.com/sw-gong/spiralnet_plus) for reconstruction experiments. The question I wanted to check was simple. If a reconstructed vertex moves by a known amount in normalized space, does the evaluator report the expected distance after restoring scale?
 
+| My change | Where to inspect it |
+|---|---|
+| Persist dataset statistics for normalization | [CoMA data preparation and reconstruction changes](https://github.com/Me-AU/spiralnet_plus/commit/d112738990b6bcb57bc66b76cf638f1f94039ca3) |
+| Route an additional dataset through training and evaluation | [Loader and entry point](https://github.com/Me-AU/spiralnet_plus/commit/e6f53e3a00ca2e05071597b3e950ec1bafc5f9bd) |
+| Place predictions and inputs on the evaluation device | [Reviewed revision 14e9596](https://github.com/Me-AU/spiralnet_plus/commit/14e95960e15e7e7a0d271f4704b33038551d1a4a) |
+
+### Check the evaluator on CPU
+
+The [reproducible check](https://github.com/Me-AU/Me-AU/blob/main/WORK-SAMPLES.md#geometry-adaptation-checks) runs [the evaluator](https://github.com/Me-AU/spiralnet_plus/blob/14e95960e15e7e7a0d271f4704b33038551d1a4a/reconstruction/train_eval.py) with a fixed-output stand-in and three invented vertices. An exact match reports `0.000`. For a normalized x-shift of `0.001`, the test uses an x standard deviation of `2`. The evaluator then multiplies by `1000`, so the expected mean error is `2.000`. Both tensor and tuple returns produced those results.
+
+Use the [shared script](https://github.com/Me-AU/Me-AU/blob/main/geometry-smoke-check.py) in a checkout of Me-AU/Me-AU with CPU PyTorch, Git and two full local clones containing the reviewed revisions. Create the scratch directory first.
+
+```sh
+python -B geometry-smoke-check.py PATH_TO_SPIRALNET_CLONE PATH_TO_3D_CGAN_CLONE --scratch-root PATH_TO_SCRATCH_DIRECTORY
+```
+
+This isolates evaluation arithmetic. It does not measure reconstruction quality or GPU performance.
+
+## Original SpiralNet++ project
+
+The method, paper, results and figures below belong to the [original authors](https://github.com/sw-gong/spiralnet_plus). The following instructions describe the upstream implementation.
 
 SpiralNet++ is a general-purpose deep neural network for fixed 3D triangular meshes, which can be used for tasks such as 3D shape correspondence, classification or reconstruction. The basic idea is to serialize the neighboring vertices based on triangular meshes, which allows the model to learn intrinsic geometric features from fusing local geometric structure information with vertex features in a straightforward manner. Essentially, if you are working on a task based on fixed triangular meshes (which is normally the case in terms of mesh reconstruction problems, where you can simply pre-define mesh connectivities), you will be surprised by the speed and the power gain with this elgant mesh convolution operator. 
 
