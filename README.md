@@ -2,7 +2,7 @@
 
 ## This fork
 
-I adapted [SpiralNet++](https://github.com/sw-gong/spiralnet_plus) for 3D reconstruction experiments. I worked through the data loader, training entry point, normalization and evaluation. To check that the units survived the round trip, I gave the evaluator a known offset and checked the distance after restoring scale.
+Reconstruction error is only interpretable if it comes back in the right units. I adapted [SpiralNet++](https://github.com/sw-gong/spiralnet_plus) across dataset preparation, training and evaluation, then checked the evaluator with a displacement whose size I knew in advance.
 
 | My change | Where to inspect it |
 |---|---|
