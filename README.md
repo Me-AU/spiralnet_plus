@@ -2,7 +2,7 @@
 
 ## This fork
 
-I adapted [SpiralNet++](https://github.com/sw-gong/spiralnet_plus) for reconstruction experiments. The question I wanted to check was simple. If a reconstructed vertex moves by a known amount in normalized space, does the evaluator report the expected distance after restoring scale?
+I adapted [SpiralNet++](https://github.com/sw-gong/spiralnet_plus) for 3D reconstruction experiments. I worked through the data loader, training entry point, normalization and evaluation. To check that the units survived the round trip, I gave the evaluator a known offset and checked the distance after restoring scale.
 
 | My change | Where to inspect it |
 |---|---|
@@ -90,4 +90,4 @@ Please cite [our paper](https://arxiv.org/abs/1911.05856) if you use this code i
   pages={0--0},
   year={2019}
 }
-
+```
