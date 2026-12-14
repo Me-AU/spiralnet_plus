@@ -2,7 +2,9 @@
 
 ## This fork
 
-I adapted [SpiralNet++](https://github.com/sw-gong/spiralnet_plus) for mesh reconstruction experiments, from preparing a second dataset to training and evaluating the model. Normalization made it easy to report error at the wrong scale. I saved the dataset statistics and tested the conversion back to the original scale with a known displacement.
+I adapted [SpiralNet++](https://github.com/sw-gong/spiralnet_plus) for geometric deep learning experiments on mesh reconstruction. I added a second dataset to the training and evaluation workflow and saved the statistics used to normalize the coordinates.
+
+A shift of `0.001` in normalized space has no fixed physical size. Its meaning depends on the spread of the original coordinates. I gave the evaluator a known displacement so I could check the conversion independently of the network’s predictions.
 
 | My change | Where to inspect it |
 |---|---|
