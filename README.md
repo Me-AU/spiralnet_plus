@@ -2,6 +2,8 @@
 
 ## This fork
 
+[Check the evaluator scale](https://github.com/Me-AU/Me-AU/blob/main/WORK-SAMPLES.md#geometry-adaptation-checks) · [Compare a separate PCA reconstruction with its baseline](https://github.com/Me-AU/mesh-fit-diagnostics/tree/main/experiment)
+
 I adapted [SpiralNet++](https://github.com/sw-gong/spiralnet_plus) for geometric deep learning experiments on mesh reconstruction. I added a second dataset to the training and evaluation workflow and saved the statistics used to normalize the coordinates.
 
 A shift of `0.001` in normalized space has no fixed physical size. Its meaning depends on the spread of the original coordinates. I gave the evaluator a known displacement so I could check the conversion independently of the network’s predictions.
