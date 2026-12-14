@@ -2,7 +2,7 @@
 
 ## This fork
 
-Reconstruction error is only interpretable if it comes back in the right units. I adapted [SpiralNet++](https://github.com/sw-gong/spiralnet_plus) across dataset preparation, training and evaluation, then checked the evaluator with a displacement whose size I knew in advance.
+I adapted [SpiralNet++](https://github.com/sw-gong/spiralnet_plus) for mesh reconstruction experiments, from preparing a second dataset to training and evaluating the model. Normalization made it easy to report error at the wrong scale. I saved the dataset statistics and tested the conversion back to the original scale with a known displacement.
 
 | My change | Where to inspect it |
 |---|---|
