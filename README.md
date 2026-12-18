@@ -2,11 +2,11 @@
 
 ## This fork
 
-A shift of `0.001` in a normalized mesh can represent a different distance in every dataset. Before comparing reconstructions, I needed to know whether the evaluator could recover the original scale.
+A reconstruction error of `0.001` on a normalized mesh can represent different distances across datasets. When I adapted [SpiralNet++](https://github.com/sw-gong/spiralnet_plus) to a second reconstruction dataset, I needed a way to interpret the scores in each dataset’s original units.
 
-I adapted [SpiralNet++](https://github.com/sw-gong/spiralnet_plus) for a second reconstruction dataset and saved the normalization statistics needed to restore the original coordinate scale.
+I changed data preparation to save the normalization statistics and routed the additional dataset through training and evaluation. That let me check the scale conversion independently of model quality.
 
-I tested the conversion with three invented vertices and a known displacement. The evaluator returned **2.000**, exactly the expected error after rescaling. This check isolates the arithmetic from the predictions of the network.
+With fixed predictions on three invented vertices, an exact match scored **0**. After I introduced a displacement of two original units, the evaluator recovered **2.000**.
 
 [Check the evaluator scale](https://github.com/Me-AU/Me-AU/blob/main/WORK-SAMPLES.md#geometry-adaptation-checks) · [Compare a separate PCA reconstruction with its baseline](https://github.com/Me-AU/mesh-fit-diagnostics/tree/main/experiment)
 
