@@ -1,12 +1,14 @@
-# SpiralNet++: A Fast and Highly Efficient Mesh Convolution Operator
+# SpiralNet++ · Measuring 3D reconstruction error at the original scale
+
+<a name="spiralnet-a-fast-and-highly-efficient-mesh-convolution-operator"></a>
 
 ## This fork
 
-A reconstruction error of `0.001` on a normalized mesh can represent different distances across datasets. When I adapted [SpiralNet++](https://github.com/sw-gong/spiralnet_plus) to a second reconstruction dataset, I needed a way to interpret the scores in each dataset’s original units.
+When I adapted [SpiralNet++](https://github.com/sw-gong/spiralnet_plus) for a second 3D reconstruction dataset, I needed to know how far each predicted point had moved. A normalized error of `0.001` can represent different distances across datasets.
 
-I changed data preparation to save the normalization statistics and routed the additional dataset through training and evaluation. That let me check the scale conversion independently of model quality.
+I added the dataset to the training and evaluation workflow and changed data preparation to save its normalization statistics. That let the evaluator restore coordinates to their original scale before measuring error.
 
-With fixed predictions on three invented vertices, an exact match scored **0**. After I introduced a displacement of two original units, the evaluator recovered **2.000**.
+To check the conversion independently of model quality, I fixed the predictions on three invented vertices. An exact match scored **0**. When I introduced a displacement of two units, the evaluator recovered **2.000**.
 
 [Check the evaluator scale](https://github.com/Me-AU/Me-AU/blob/main/WORK-SAMPLES.md#geometry-adaptation-checks) · [Compare a separate PCA reconstruction with its baseline](https://github.com/Me-AU/mesh-fit-diagnostics/tree/main/experiment)
 
